@@ -1,0 +1,36 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Contato | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="page-hero compact-hero">
+    <div class="container">
+        <span class="eyebrow">Suporte Cyber Loot</span>
+        <h1>Contato</h1>
+        <p>Fale com nossa equipe sobre produtos, pedidos, estoque ou apresentacao do projeto.</p>
+    </div>
+</section>
+
+<section class="section-band">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="info-card h-100">
+                    <i class="bi bi-headset"></i>
+                    <h2>Central gamer</h2>
+                    <p>Atendimento para duvidas sobre perifericos, compras, categorias e experiencia da loja.</p>
+                    <div class="contact-line"><i class="bi bi-envelope"></i> contato@cyberloot.local</div>
+                    <div class="contact-line"><i class="bi bi-discord"></i> CyberLoot#2026</div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <form method="post" class="cyber-form panel-form">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-neon"><i class="bi bi-send"></i> Enviar mensagem</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

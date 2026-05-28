@@ -1,0 +1,36 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Contatos | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="page-hero compact-hero">
+    <div class="container">
+        <span class="eyebrow">Admin</span>
+        <h1>Contatos</h1>
+        <p>Mensagens recebidas pela central Cyber Loot.</p>
+    </div>
+</section>
+
+<section class="section-band">
+    <div class="container table-panel">
+        <div class="table-responsive">
+            <table class="table cyber-table align-middle">
+                <thead><tr><th>Nome</th><th>E-mail</th><th>Assunto</th><th>Mensagem</th><th>Acoes</th></tr></thead>
+                <tbody>
+                    {% for item in cont %}
+                        <tr>
+                            <td>{{ item.nome }}</td>
+                            <td>{{ item.email }}</td>
+                            <td>{{ item.assunto }}</td>
+                            <td>{{ item.mensagem|truncatechars:80 }}</td>
+                            <td><a href="{% url 'delcont' item.id %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a></td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5">Nenhuma mensagem recebida.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

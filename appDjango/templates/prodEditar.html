@@ -1,0 +1,17 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Editar Produto | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="section-band form-page">
+    <div class="container">
+        <form method="post" enctype="multipart/form-data" class="panel-form cyber-form">
+            {% csrf_token %}
+            <span class="eyebrow">Admin</span>
+            <h1>Editar produto</h1>
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-neon">Salvar alteracoes</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

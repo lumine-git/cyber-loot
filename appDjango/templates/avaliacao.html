@@ -1,0 +1,47 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Avaliacoes | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="page-hero compact-hero">
+    <div class="container">
+        <span class="eyebrow">Comunidade</span>
+        <h1>Avaliacoes</h1>
+        <p>Feedback armazenado no Firebase Firestore.</p>
+    </div>
+</section>
+
+<section class="section-band">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <form method="POST" class="panel-form cyber-form">
+                    {% csrf_token %}
+                    <label for="cliente">Cliente</label>
+                    <input class="form-control cyber-input" id="cliente" type="text" name="cliente" placeholder="Seu nome" required>
+                    <label for="comentario">Comentario</label>
+                    <textarea class="form-control cyber-input" id="comentario" name="comentario" rows="5" placeholder="Conte sua experiencia" required></textarea>
+                    <label for="nota">Nota</label>
+                    <input class="form-control cyber-input" id="nota" type="number" name="nota" min="0" max="5" placeholder="0 a 5" required>
+                    <button type="submit" class="btn btn-neon">Enviar avaliacao</button>
+                </form>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    {% for item in avaliacoes %}
+                        <div class="col-md-6">
+                            <article class="review-card h-100">
+                                <div class="review-score"><i class="bi bi-stars"></i> {{ item.nota }}/5</div>
+                                <p>"{{ item.comentario }}"</p>
+                                <strong>{{ item.cliente }}</strong>
+                            </article>
+                        </div>
+                    {% empty %}
+                        <div class="col-12"><div class="empty-state">Nenhuma avaliacao enviada ainda.</div></div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

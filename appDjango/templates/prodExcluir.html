@@ -1,0 +1,11 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Django Categorias{% endblock %}
+
+{% block conteudo %} 
+    <h1>Lista dos contatos</h1>
+
+    {% for c in cont  %}
+        <a href="{% url 'delprod' c.id %}">Excluir</a>
+    {% endfor %}
+{% endblock %}

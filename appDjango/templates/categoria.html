@@ -1,0 +1,43 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Categorias | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="page-hero compact-hero">
+    <div class="container">
+        <span class="eyebrow">Admin</span>
+        <h1>Categorias</h1>
+        <p>Organize teclados, mouses, headsets, cadeiras, monitores, controles e RGB.</p>
+    </div>
+</section>
+
+<section class="section-band">
+    <div class="container">
+        <div class="toolbar-panel">
+            <h2 class="m-0">Lista de categorias</h2>
+            <a href="{% url 'addcat' %}" class="btn btn-neon"><i class="bi bi-plus-circle"></i> Adicionar</a>
+        </div>
+        <div class="table-panel">
+            <div class="table-responsive">
+                <table class="table cyber-table align-middle">
+                    <thead><tr><th>ID</th><th>Nome</th><th>Acoes</th></tr></thead>
+                    <tbody>
+                        {% for cat in categorias %}
+                            <tr>
+                                <td>#{{ cat.id }}</td>
+                                <td>{{ cat.nome }}</td>
+                                <td class="d-flex gap-2">
+                                    <a href="{% url 'editcat' cat.id %}" class="btn btn-outline-neon btn-sm"><i class="bi bi-pencil"></i></a>
+                                    <a href="{% url 'delcat' cat.id %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="3">Nenhuma categoria cadastrada.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

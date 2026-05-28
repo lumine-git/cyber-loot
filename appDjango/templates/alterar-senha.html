@@ -1,0 +1,15 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Alterar Senha | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="auth-section">
+    <form method="post" class="auth-card cyber-form">
+        {% csrf_token %}
+        <span class="eyebrow">Seguranca</span>
+        <h1>Alterar senha</h1>
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-neon w-100">Salvar nova senha</button>
+    </form>
+</section>
+{% endblock %}

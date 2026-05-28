@@ -1,0 +1,54 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Dashboard Admin | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="page-hero compact-hero">
+    <div class="container">
+        <span class="eyebrow">Painel administrativo</span>
+        <h1>Dashboard Admin</h1>
+        <p>Gerencie usuarios, produtos, categorias, vendas, contatos e avaliacoes.</p>
+    </div>
+</section>
+
+<section class="section-band">
+    <div class="container">
+        <div class="row g-4 mb-4">
+            <div class="col-6 col-lg-3"><div class="metric-card"><span>Usuarios</span><strong>{{ total_usuarios }}</strong></div></div>
+            <div class="col-6 col-lg-3"><div class="metric-card"><span>Produtos</span><strong>{{ total_produtos }}</strong></div></div>
+            <div class="col-6 col-lg-3"><div class="metric-card"><span>Categorias</span><strong>{{ total_categorias }}</strong></div></div>
+            <div class="col-6 col-lg-3"><div class="metric-card"><span>Vendas</span><strong>{{ total_vendas }}</strong></div></div>
+        </div>
+
+        <div class="admin-grid">
+            <a href="{% url 'usuario' %}" class="admin-link"><i class="bi bi-people"></i> Usuarios</a>
+            <a href="{% url 'produto' %}" class="admin-link"><i class="bi bi-gpu-card"></i> Produtos</a>
+            <a href="{% url 'categoria' %}" class="admin-link"><i class="bi bi-tags"></i> Categorias</a>
+            <a href="{% url 'vendas' %}" class="admin-link"><i class="bi bi-receipt"></i> Vendas</a>
+            <a href="{% url 'listExcluir' %}" class="admin-link"><i class="bi bi-chat-dots"></i> Contatos</a>
+            <a href="{% url 'avaliacao' %}" class="admin-link"><i class="bi bi-stars"></i> Avaliacoes</a>
+        </div>
+
+        <div class="table-panel mt-4">
+            <h2>Vendas recentes</h2>
+            <div class="table-responsive">
+                <table class="table cyber-table align-middle">
+                    <thead><tr><th>Cliente</th><th>Produto</th><th>Total</th><th>Data</th></tr></thead>
+                    <tbody>
+                        {% for venda in vendas_recentes %}
+                            <tr>
+                                <td>{{ venda.usuario.username }}</td>
+                                <td>{{ venda.produto.nome }}</td>
+                                <td>R$ {{ venda.total }}</td>
+                                <td>{{ venda.criada_em|date:"d/m/Y H:i" }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="4">Nenhuma venda registrada.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

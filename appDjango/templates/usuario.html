@@ -1,0 +1,39 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Usuarios | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="page-hero compact-hero">
+    <div class="container">
+        <span class="eyebrow">Admin</span>
+        <h1>Usuarios</h1>
+        <p>Gerenciamento dos jogadores cadastrados.</p>
+    </div>
+</section>
+
+<section class="section-band">
+    <div class="container table-panel">
+        <div class="table-responsive">
+            <table class="table cyber-table align-middle">
+                <thead><tr><th>ID</th><th>Usuario</th><th>E-mail</th><th>Equipe</th><th>Acoes</th></tr></thead>
+                <tbody>
+                    {% for item in usuario %}
+                        <tr>
+                            <td>#{{ item.id }}</td>
+                            <td>{{ item.username }}</td>
+                            <td>{{ item.email|default:'-' }}</td>
+                            <td>{% if item.is_staff %}Admin{% else %}Cliente{% endif %}</td>
+                            <td class="d-flex gap-2">
+                                <a href="{% url 'editusuario' item.id %}" class="btn btn-outline-neon btn-sm"><i class="bi bi-pencil"></i></a>
+                                <a href="{% url 'deleteusuario' item.id %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5">Nenhum usuario encontrado.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Editar Usuario | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="auth-section">
+    <form method="post" class="auth-card cyber-form">
+        {% csrf_token %}
+        <span class="eyebrow">Admin</span>
+        <h1>Editar usuario</h1>
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-neon w-100">Atualizar</button>
+    </form>
+</section>
+{% endblock %}

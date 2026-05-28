@@ -1,0 +1,75 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Carrinho | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="page-hero compact-hero">
+    <div class="container">
+        <span class="eyebrow">Checkout gamer</span>
+        <h1>Carrinho</h1>
+        <p>Revise seu loot, ajuste quantidades e finalize sua compra com estoque atualizado.</p>
+    </div>
+</section>
+
+<section class="section-band">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="table-panel">
+                    <h2>Itens selecionados</h2>
+                    <div class="table-responsive">
+                        <table class="table cyber-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Preco</th>
+                                    <th>Qtd.</th>
+                                    <th>Subtotal</th>
+                                    <th>Acoes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in itens %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ item.produto.nome }}</strong><br>
+                                            <span class="text-secondary">{{ item.produto.categoria|default:"Cyber Gear" }}</span>
+                                        </td>
+                                        <td>R$ {{ item.produto.preco }}</td>
+                                        <td>
+                                            <form method="post" action="{% url 'atualizarcarrinho' item.id %}" class="cart-qty-form">
+                                                {% csrf_token %}
+                                                <input class="form-control cyber-input cart-qty" type="number" name="quantidade" min="1" max="{{ item.produto.quantidade }}" value="{{ item.quantidade }}">
+                                                <button class="btn btn-outline-neon btn-sm" type="submit"><i class="bi bi-arrow-clockwise"></i></button>
+                                            </form>
+                                        </td>
+                                        <td>R$ {{ item.subtotal }}</td>
+                                        <td>
+                                            <a href="{% url 'removercarrinho' item.id %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr><td colspan="5">Seu carrinho esta vazio.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <aside class="profile-card checkout-summary">
+                    <span class="eyebrow">Resumo</span>
+                    <h2>Total</h2>
+                    <strong class="checkout-total">R$ {{ total }}</strong>
+                    <a href="{% url 'produto' %}" class="btn btn-outline-neon w-100 mt-3">Continuar comprando</a>
+                    {% if itens %}
+                        <a href="{% url 'finalizarcompra' %}" class="btn btn-neon w-100 mt-2"><i class="bi bi-bag-check"></i> Finalizar compra</a>
+                    {% else %}
+                        <button class="btn btn-secondary w-100 mt-2" disabled>Finalizar compra</button>
+                    {% endif %}
+                </aside>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

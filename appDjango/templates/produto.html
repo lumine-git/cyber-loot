@@ -1,0 +1,71 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Produtos | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="page-hero compact-hero">
+    <div class="container">
+        <span class="eyebrow">Loja gamer</span>
+        <h1>Produtos Cyber Loot</h1>
+        <p>Monte seu setup com perifericos, cadeiras, monitores, controles e acessorios RGB.</p>
+    </div>
+</section>
+
+<section class="section-band">
+    <div class="container">
+        <div class="toolbar-panel">
+            <div class="category-filter">
+                <a class="filter-chip {% if not categoria_selecionada %}active{% endif %}" href="{% url 'produto' %}">Todos</a>
+                {% for cat in categorias %}
+                    <a class="filter-chip {% if categoria_selecionada == cat.id|stringformat:'s' %}active{% endif %}" href="{% url 'produto' %}?categoria={{ cat.id }}">{{ cat.nome }}</a>
+                {% endfor %}
+            </div>
+            {% if user.is_staff or user.is_superuser %}
+                <a href="{% url 'addproduto' %}" class="btn btn-neon"><i class="bi bi-plus-circle"></i> Novo produto</a>
+            {% endif %}
+        </div>
+
+        <div class="row g-4">
+            {% for prod in produtos %}
+                <div class="col-md-6 col-xl-4">
+                    <article class="product-card h-100">
+                        <div class="product-media">
+                            {% if prod.imagem %}
+                                <img src="{{ prod.imagem.url }}" alt="{{ prod.nome }}">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=80" alt="{{ prod.nome }}">
+                            {% endif %}
+                            <span class="stock-pill {% if not prod.em_estoque %}sold-out{% endif %}">
+                                {% if prod.em_estoque %}{{ prod.quantidade }} em estoque{% else %}Esgotado{% endif %}
+                            </span>
+                        </div>
+                        <div class="product-body">
+                            <span class="category-chip">{{ prod.categoria|default:'Cyber Gear' }}</span>
+                            <h3>{{ prod.nome }}</h3>
+                            <p>{{ prod.descricao|default:'Produto gamer selecionado para performance e estilo.'|truncatechars:120 }}</p>
+                            <div class="product-footer">
+                                <strong>R$ {{ prod.preco }}</strong>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    {% if user.is_staff or user.is_superuser %}
+                                        <a href="{% url 'prodEditar' prod.id %}" class="btn btn-outline-neon btn-sm"><i class="bi bi-pencil"></i></a>
+                                        <a href="{% url 'delprod' prod.id %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+                                    {% endif %}
+                                    {% if prod.em_estoque %}
+                                        <a href="{% url 'adicionarcarrinho' prod.id %}" class="btn btn-neon btn-sm"><i class="bi bi-cart-plus"></i> Carrinho</a>
+                                    {% else %}
+                                        <button class="btn btn-secondary btn-sm" disabled>Esgotado</button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="empty-state">Nenhum produto cadastrado ainda.</div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

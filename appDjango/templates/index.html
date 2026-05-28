@@ -1,0 +1,84 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Cyber Loot | Loja Gamer{% endblock %}
+
+{% block conteudo %}
+<section class="hero-section">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <span class="eyebrow">Loot raro para setups lendarios</span>
+            <h1>Cyber Loot</h1>
+            <p>Teclados, mouses, headsets, cadeiras, monitores e acessorios RGB com energia cyberpunk para jogar, estudar e apresentar com estilo.</p>
+            <div class="hero-actions">
+                <a href="{% url 'produto' %}" class="btn btn-neon btn-lg"><i class="bi bi-bag-check"></i> Ver produtos</a>
+                <a href="{% url 'criarconta' %}" class="btn btn-outline-neon btn-lg"><i class="bi bi-person-plus"></i> Criar cadastro</a>
+            </div>
+        </div>
+        <div class="hero-panel">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80" alt="Setup gamer com luzes neon">
+            <div class="hero-stat">
+                <strong>RGB ON</strong>
+                <span>Estoque gamer atualizado</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-band">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Produtos em destaque</span>
+            <h2>Arsenal gamer pronto para compra</h2>
+        </div>
+        <div class="row g-4">
+            {% for prod in destaques %}
+                <div class="col-md-6 col-xl-4">
+                    <article class="product-card h-100">
+                        <div class="product-media">
+                            {% if prod.imagem %}
+                                <img src="{{ prod.imagem.url }}" alt="{{ prod.nome }}">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80" alt="{{ prod.nome }}">
+                            {% endif %}
+                            <span class="stock-pill">{{ prod.quantidade }} em estoque</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="category-chip">{{ prod.categoria|default:'Cyber Gear' }}</span>
+                            <h3>{{ prod.nome }}</h3>
+                            <p>{{ prod.descricao|default:'Produto gamer selecionado para elevar seu setup.'|truncatechars:110 }}</p>
+                            <div class="product-footer">
+                                <strong>R$ {{ prod.preco }}</strong>
+                                <a href="{% url 'adicionarcarrinho' prod.id %}" class="btn btn-neon btn-sm">Carrinho</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="empty-state">Cadastre produtos para ativar a vitrine Cyber Loot.</div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-band reviews-band">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Avaliacoes dos clientes</span>
+            <h2>Feedback da comunidade</h2>
+        </div>
+        <div class="row g-4">
+            {% for item in avaliacoes %}
+                <div class="col-md-4">
+                    <article class="review-card h-100">
+                        <div class="review-score"><i class="bi bi-stars"></i> {{ item.nota }}/5</div>
+                        <p>"{{ item.comentario }}"</p>
+                        <strong>{{ item.cliente }}</strong>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

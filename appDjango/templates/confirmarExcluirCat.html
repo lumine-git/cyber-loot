@@ -1,0 +1,5 @@
+{% extends 'template.html' %}
+{% block titulo %}Excluir Categoria | Cyber Loot{% endblock %}
+{% block conteudo %}
+<section class="auth-section"><div class="auth-card text-center"><h1>Excluir categoria?</h1><p>Produtos vinculados ficarao sem categoria.</p><div class="d-flex gap-2 justify-content-center"><a href="{% url 'confirmarExcluirCat' cat_id %}" class="btn btn-danger">Excluir</a><a href="{% url 'categoria' %}" class="btn btn-outline-neon">Cancelar</a></div></div></section>
+{% endblock %}

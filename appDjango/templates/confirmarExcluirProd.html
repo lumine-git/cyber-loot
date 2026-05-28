@@ -1,0 +1,5 @@
+{% extends 'template.html' %}
+{% block titulo %}Excluir Produto | Cyber Loot{% endblock %}
+{% block conteudo %}
+<section class="auth-section"><div class="auth-card text-center"><h1>Excluir produto?</h1><p>Esta acao remove o item da vitrine.</p><div class="d-flex gap-2 justify-content-center"><a href="{% url 'confirmarDelProd' id_prod %}" class="btn btn-danger">Excluir</a><a href="{% url 'produto' %}" class="btn btn-outline-neon">Cancelar</a></div></div></section>
+{% endblock %}

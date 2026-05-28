@@ -1,0 +1,5 @@
+{% extends 'template.html' %}
+{% block titulo %}Excluir Contato | Cyber Loot{% endblock %}
+{% block conteudo %}
+<section class="auth-section"><div class="auth-card text-center"><h1>Excluir contato?</h1><p>A mensagem sera removida da central.</p><div class="d-flex gap-2 justify-content-center"><a href="{% url 'confirmarExcluirCont' id_cont %}" class="btn btn-danger">Excluir</a><a href="{% url 'listExcluir' %}" class="btn btn-outline-neon">Cancelar</a></div></div></section>
+{% endblock %}

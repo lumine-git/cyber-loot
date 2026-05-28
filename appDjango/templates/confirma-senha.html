@@ -1,0 +1,14 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Senha Alterada | Cyber Loot{% endblock %}
+
+{% block conteudo %}
+<section class="auth-section">
+    <div class="auth-card text-center">
+        <i class="bi bi-shield-check success-icon"></i>
+        <h1>Senha alterada</h1>
+        <p>Sua conta Cyber Loot foi atualizada com sucesso.</p>
+        <a href="{% url 'perfil' %}" class="btn btn-neon w-100">Voltar ao perfil</a>
+    </div>
+</section>
+{% endblock %}
