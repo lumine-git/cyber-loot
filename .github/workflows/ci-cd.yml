@@ -28,6 +28,12 @@ jobs:
 
       - name: Build check (Django check & collectstatic)
         run: |
+          cat << 'EOF' > firebase.json
+          {
+            "type": "service_account",
+            "project_id": "cyber-loot-ci"
+          }
+          EOF
           python manage.py check
           python manage.py collectstatic --noinput
 
