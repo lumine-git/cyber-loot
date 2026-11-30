@@ -33,7 +33,7 @@ jobs:
       - name: Build check (Django check & collectstatic)
         run: |
           python manage.py check
-          python manage.py collectstatic --noinput
+          python -c "import os, django; os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'projetoDjangoLivre.settings'); django.setup(); from django.conf import settings; settings.STATIC_ROOT = '/tmp/staticfiles'; from django.core.management import call_command; call_command('collectstatic', '--noinput', verbosity=0)"
 
       - name: Security Audit (pip-audit)
         run: pip-audit
