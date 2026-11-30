@@ -1,5 +1,5 @@
 from django.contrib import admin
-from appDjango.models import *
+from appDjango.models import CarrinhoItem, Categoria, Contato, Produto, Venda
 
 admin.site.register(Categoria)
 admin.site.register(Contato)

@@ -33,7 +33,7 @@ class CyberLootViewsTest(TestCase):
         self.assertEqual(response.status_code, 200)
 
     def test_quem_somos_carrega_com_sucesso(self):
-        response = self.client.get(reverse("quem_somos"))
+        response = self.client.get(reverse("quemsomos"))
         self.assertEqual(response.status_code, 200)
 
     def test_listar_produto_e_filtro_categoria(self):
@@ -59,7 +59,7 @@ class CyberLootViewsTest(TestCase):
         self.client.login(username="player1", password="senha123")
 
         resp_add = self.client.post(
-            reverse("adicionar_carrinho", args=[self.produto.id])
+            reverse("adicionarcarrinho", args=[self.produto.id])
         )
         self.assertEqual(resp_add.status_code, 302)
         self.assertTrue(
@@ -69,7 +69,7 @@ class CyberLootViewsTest(TestCase):
         )
 
         resp_buy = self.client.post(
-            reverse("comprar_produto", args=[self.produto.id])
+            reverse("comprarproduto", args=[self.produto.id])
         )
         self.assertEqual(resp_buy.status_code, 302)
         self.assertTrue(
