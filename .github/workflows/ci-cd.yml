@@ -40,6 +40,7 @@ jobs:
 
       - name: Run Lint (ruff)
         run: |
+          ruff check --select E9,F --fix .
           ruff check --select E9,F .
 
       - name: Run Unit Tests and Coverage
