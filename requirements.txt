@@ -3,3 +3,7 @@ djangorestframework
 firebase-admin
 Pillow
 requests
+gunicorn
+coverage
+ruff
+pip-audit
