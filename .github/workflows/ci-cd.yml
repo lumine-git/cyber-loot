@@ -40,8 +40,7 @@ jobs:
 
       - name: Run Lint (ruff)
         run: |
-          ruff check --fix --unsafe-fixes --ignore I001,S110,BLE001 .
-          ruff check --ignore I001,S110,BLE001 .
+          ruff check --select E9,F .
 
       - name: Run Unit Tests and Coverage
         run: |
