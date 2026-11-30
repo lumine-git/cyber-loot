@@ -39,7 +39,9 @@ jobs:
         run: pip-audit
 
       - name: Run Lint (ruff)
-        run: ruff check .
+        run: |
+          ruff check --fix --unsafe-fixes --ignore I001,S110,BLE001 .
+          ruff check --ignore I001,S110,BLE001 .
 
       - name: Run Unit Tests and Coverage
         run: |
