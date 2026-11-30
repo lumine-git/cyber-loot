@@ -1,4 +1,5 @@
 from decimal import Decimal
+from unittest.mock import patch
 from django.contrib.auth.models import User
 from django.test import Client, TestCase
 from django.urls import reverse
@@ -83,3 +84,15 @@ class CyberLootViewsTest(TestCase):
         self.client.login(username="player1", password="senha123")
         response = self.client.get(reverse("perfil"))
         self.assertEqual(response.status_code, 200)
+
+    def test_avaliacoes_carregam_sem_firebase(self):
+        response = self.client.get(reverse("avaliacao"))
+        self.assertEqual(response.status_code, 200)
+
+    def test_enviar_avaliacao_sem_firebase(self):
+        with patch("api.views.get_db", return_value=None):
+            response = self.client.post(
+                reverse("avaliacao"),
+                {"cliente": "Player", "comentario": "Tudo certo", "nota": "5"},
+            )
+        self.assertRedirects(response, reverse("avaliacao"))

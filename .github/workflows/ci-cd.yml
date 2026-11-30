@@ -26,21 +26,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Generate temporary Firebase credentials for CI
-        run: |
-          python -c "import json; from cryptography.hazmat.primitives import serialization; from cryptography.hazmat.primitives.asymmetric import rsa; key = rsa.generate_private_key(public_exponent=65537, key_size=2048); pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode(); json.dump({'type': 'service_account', 'project_id': 'cyber-loot-ci', 'private_key_id': 'k1', 'private_key': pem, 'client_email': 'ci@cyber-loot-ci.iam.gserviceaccount.com', 'client_id': '123456', 'auth_uri': 'https://accounts.google.com/o/oauth2/auth', 'token_uri': 'https://oauth2.googleapis.com/token'}, open('firebase.json', 'w'))"
-
       - name: Build check (Django check & collectstatic)
         run: |
           python manage.py check
-          python -c "import os, django; os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'projetoDjangoLivre.settings'); django.setup(); from django.conf import settings; settings.STATIC_ROOT = '/tmp/staticfiles'; from django.core.management import call_command; call_command('collectstatic', '--noinput', verbosity=0)"
+          python manage.py collectstatic --noinput
 
       - name: Security Audit (pip-audit)
         run: pip-audit
 
       - name: Run Lint (ruff)
         run: |
-          ruff check --select E9,F --fix .
           ruff check --select E9,F .
 
       - name: Run Unit Tests and Coverage

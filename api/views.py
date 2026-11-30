@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from appDjango.models import Produto
 from .serializers import ProdutoSerializer
-from firebase_config import db
+from firebase_config import get_db
 
 @api_view(['GET'])
 def listarProdutoApi(request):
@@ -68,11 +68,13 @@ def avaliacao(request):
         nota = request.POST.get('nota')
 
         try:
-            db.collection('avaliacao').add({
-                'cliente' : cliente,
-                'comentario':comentario,
-                'nota':int(nota)
-            })
+            db = get_db()
+            if db is not None:
+                db.collection('avaliacao').add({
+                    'cliente': cliente,
+                    'comentario': comentario,
+                    'nota': int(nota),
+                })
         except Exception:
             pass
         return redirect('avaliacao')
